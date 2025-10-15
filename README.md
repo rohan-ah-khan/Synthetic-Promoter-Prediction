@@ -1,5 +1,14 @@
 # Synthetic-Promoter-Prediction
 
+## Overview
+- Generates **synthetic DNA sequences** of length `L`.
+- Trains a compact **1D CNN** to learn two things simultaneously:
+  1) **Presence** — does the sequence contain the motif (default: TATA box `TATAAA`)? (`0/1`)
+  2) **Position** — where the **start index** of the motif occurs (per-base map).
+- Evaluates and saves models; runs a small inference demo that prints predictions and windows around the predicted start.
+
+---
+
 **Key options**
 - `--seq-len INT` (default: `128`) — sequence length `L`.
 - `--motif STR` (default: `TATAAA`) — motif string to plant.
@@ -31,15 +40,6 @@ python -m src.motif_localizer.predict --ckpt runs/tata128/best.keras --n 8 --seq
 - `--n INT` (default: `5`) — number of sequences to test.
 - `--seq-len INT` (default: `128`) — sequence length used for generation.
 - `--motif STR` (default: `TATAAA`) — motif to plant in the demo sequences.
-
----
-
-## Overview
-- Generates **synthetic DNA sequences** of length `L`.
-- Trains a compact **1D CNN** to learn two things simultaneously:
-  1) **Presence** — does the sequence contain the motif (default: TATA box `TATAAA`)? (`0/1`)
-  2) **Position** — where the **start index** of the motif occurs (per-base map).
-- Evaluates and saves models; runs a small inference demo that prints predictions and windows around the predicted start.
 
 ---
 
